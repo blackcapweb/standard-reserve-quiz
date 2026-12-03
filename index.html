@@ -226,7 +226,7 @@ document.getElementById('nextBtn').addEventListener('click', function(){
 function endQuiz() {
   document.getElementById('quizScreen').style.display = 'none';
   document.getElementById('finalScreen').style.display = 'block';
-  document.getElementById('scoreOut').textContent = score + ' / 6';
+  document.getElementById('scoreOut').textContent = score + ' / ' + quiz.length;
   var rank;
   if (score <= 1) rank = 'Never read the thread';
   else if (score <= 3) rank = 'Skimmed it';
@@ -243,6 +243,18 @@ document.getElementById('startBtn').addEventListener('click', function(){
   document.getElementById('startScreen').style.display = 'none';
   document.getElementById('quizScreen').style.display = 'block';
   renderQuestion();
+});
+
+document.addEventListener('keydown', function(e){
+  if (document.getElementById('quizScreen').style.display !== 'block') return;
+  var n = parseInt(e.key, 10);
+  var opts = document.querySelectorAll('.opt');
+  if (!answered && n >= 1 && n <= opts.length) {
+    opts[n - 1].click();
+  } else if (answered && e.key === 'Enter') {
+    e.preventDefault();
+    document.getElementById('nextBtn').click();
+  }
 });
 
 document.getElementById('againBtn').addEventListener('click', function(){
